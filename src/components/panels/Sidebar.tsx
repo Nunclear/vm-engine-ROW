@@ -11,35 +11,43 @@ const tools = [
 ];
 
 export function Sidebar() {
-  const addDialogueNode = useGraphStore((state) => state.addDialogueNode);
+  const { addDialogueNode } = useGraphStore();
 
   return (
-    <aside className="flex h-full w-72 flex-col border-r border-slate-800 bg-slate-950/95 p-4">
+    <aside className="flex h-full w-72 flex-col border-r border-slate-800 bg-slate-950/95 p-4 overflow-y-auto">
       <div className="mb-6">
-        <div className="text-lg font-bold tracking-tight text-white">VN Script Studio</div>
+        <div className="text-base sm:text-lg font-bold tracking-tight text-white">VN Script Studio</div>
         <div className="text-xs text-slate-400">Editor visual para novelas visuales</div>
       </div>
 
       <button
         onClick={addDialogueNode}
-        className="mb-4 flex items-center justify-center gap-2 rounded-2xl bg-violet-600 px-4 py-3 text-sm font-semibold text-white shadow-glow transition hover:bg-violet-500"
+        className="mb-4 flex items-center justify-center gap-2 rounded-xl bg-violet-600 px-4 py-3 text-sm font-semibold text-white transition hover:bg-violet-500 active:bg-violet-700 duration-200"
+        title="Añadir un nodo de diálogo (D)"
       >
         <Plus size={18} /> Añadir diálogo
       </button>
 
-      <div className="space-y-2">
+      <div className="space-y-2 flex-1 overflow-y-auto">
+        <div className="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-3">Herramientas</div>
         {tools.map((tool) => (
-          <div key={tool.label} className="flex items-center gap-3 rounded-xl border border-slate-800 bg-slate-900 px-3 py-3 text-sm text-slate-200">
-            <tool.icon size={18} className="text-violet-300" />
+          <div
+            key={tool.label}
+            className="flex items-center gap-3 rounded-lg border border-slate-800/50 bg-slate-900/50 px-3 py-3 text-sm text-slate-200 transition hover:border-violet-600/30 hover:bg-slate-800/50 cursor-default"
+          >
+            <tool.icon size={18} className="text-violet-300/70" />
             {tool.label}
           </div>
         ))}
       </div>
 
-      <div className="mt-auto rounded-2xl border border-slate-800 bg-slate-900 p-4">
-        <div className="mb-2 flex items-center gap-2 text-sm font-semibold text-white"><Save size={16} /> Consejo</div>
+      <div className="mt-auto rounded-xl border border-slate-800/50 bg-slate-900/50 p-4 space-y-2">
+        <div className="flex items-center gap-2 text-sm font-semibold text-white">
+          <Save size={16} className="text-violet-400" />
+          Consejo
+        </div>
         <p className="text-xs leading-relaxed text-slate-400">
-          Usa el inspector derecho para editar el nodo seleccionado. Luego exporta a JSON o Ren'Py.
+          Usa el inspector derecho para editar nodos. Exporta a JSON desde la barra superior.
         </p>
       </div>
     </aside>

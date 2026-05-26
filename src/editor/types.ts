@@ -25,3 +25,21 @@ export type VNProject = {
   nodes: Array<{ id: string; type: string; position: { x: number; y: number }; data: VNNodeData }>;
   edges: Array<{ id: string; source: string; target: string; sourceHandle?: string }>;
 };
+
+export type ProjectStatus = 'draft' | 'in-progress' | 'completed';
+
+export type Project = {
+  id: string;
+  name: string;
+  description?: string;
+  createdAt: number; // timestamp
+  lastModified: number; // timestamp
+  thumbnail?: string;
+  status: ProjectStatus;
+  projectData: VNProject;
+  metadata: {
+    version: string;
+  };
+};
+
+export type AppView = 'dashboard' | 'editor';
